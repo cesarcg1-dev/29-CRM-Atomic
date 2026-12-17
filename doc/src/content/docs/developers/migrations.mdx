@@ -5,6 +5,10 @@ description: This document explains how to create and manage database migrations
 
 Atomic CRM uses [declarative database schemas](https://supabase.com/docs/guides/local-development/declarative-database-schemas) to manage its database structure. The schema is defined in `.sql` files under `supabase/schemas/`, and migrations are auto-generated from those files.
 
+:::note[Estado actual de este proyecto]
+La base de datos está en **Supabase en la nube** (proyecto `tioqsjswvmtpwnmlhwwm`). La sección “Working With a Local Database” se deja como referencia, pero **no aplica por ahora**. Para aplicar cambios usa la sección “Working With a Remote Database” (`npx supabase db push`).
+:::
+
 ## Schema Files
 
 The `supabase/schemas/` directory contains the **source of truth** for the database structure:
@@ -34,7 +38,9 @@ Files are numbered to control load order (tables must exist before functions tha
 Migration files in `supabase/migrations/` are auto-generated from the schema files. In most cases, you should not edit them directly. However, there are exceptions: for example, `db diff` may generate a DROP + CREATE for a column rename instead of an ALTER TABLE RENAME. In such cases, manually edit the migration to use the correct statement, while keeping it coherent with the schema files.
 :::
 
-## Working With a Local Database
+## Working With a Local Database (no aplica por ahora — referencia)
+
+> **No aplica por ahora en este proyecto.** Usamos Supabase en la nube; consulta “Working With a Remote Database” más abajo.
 
 When developing locally with `make start`, Supabase runs a local PostgreSQL instance. There are two ways to make schema changes locally.
 

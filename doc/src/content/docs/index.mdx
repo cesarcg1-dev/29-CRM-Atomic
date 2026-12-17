@@ -6,12 +6,18 @@ description: Atomic CRM is designed to be easy to customize and extend by develo
 
 Atomic CRM is designed to be easy to customize and extend by developers with basic React and SQL skills. This guide will help you get started with installing, configuring, and deploying Atomic CRM.
 
+:::note[Estado actual de este proyecto]
+- **Base de datos:** Supabase **en la nube** (no local).
+- **Frontend:** Vercel (`https://29-crm-atomic.vercel.app`).
+- Las secciones de **Supabase local / Docker** de esta guía se dejan como referencia, pero **no aplican por ahora**.
+:::
+
 ## Prerequisites
 
 - A [GitHub](https://github.com/) account
 - [Git](https://git-scm.com/)
 - [Node.js](https://nodejs.org/en/download/) (version 20 or higher)
-- [Docker](https://docs.docker.com/get-docker/)
+- [Docker](https://docs.docker.com/get-docker/) (solo para Supabase local; **no aplica por ahora**)
 - A [Supabase](https://supabase.com/) account for production deployment
 
 ## Installation
@@ -38,7 +44,9 @@ Atomic CRM is designed to be easy to customize and extend by developers with bas
     npm install
     ```
 
-## Running Locally
+## Running Locally (no aplica por ahora — referencia)
+
+> **No aplica por ahora en este proyecto.** Usamos Supabase en la nube. Para probar localmente contra la nube usa `.env.production.local` y `npm run build` / `npm run preview`.
 
 1. Start the database and API, powered by Supabase:
 
@@ -59,10 +67,10 @@ Atomic CRM now runs at [http://localhost:5173/](http://localhost:5173/).
 :::tip
 If you need debug the backend, you can access the following services:
 
-- Supabase dashboard: [http://localhost:54323/](http://localhost:54323/)
-- REST API: [http://127.0.0.1:54321](http://127.0.0.1:54321)
-- Attachments storage: [http://localhost:54323/project/default/storage/buckets/attachments](http://localhost:54323/project/default/storage/buckets/attachments)
-- Inbucket email testing service: [http://localhost:54324/](http://localhost:54324/)
+- Supabase dashboard: [http://localhost:54323/](http://localhost:54323/) (solo local; no aplica por ahora)
+- REST API: [http://127.0.0.1:54321](http://127.0.0.1:54321) (solo local; no aplica por ahora)
+- Attachments storage: [http://localhost:54323/project/default/storage/buckets/attachments](http://localhost:54323/project/default/storage/buckets/attachments) (solo local; no aplica por ahora)
+- Inbucket email testing service: [http://localhost:54324/](http://localhost:54324/) (solo local; no aplica por ahora)
 :::
 
 ## Admin User Setup

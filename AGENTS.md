@@ -4,6 +4,8 @@
 
 Atomic CRM is a full-featured CRM built with React, shadcn-admin-kit, and Supabase. It provides contact management, task tracking, notes, email capture, and deal management with a Kanban board.
 
+> **Estado actual de este proyecto:** la base de datos está en **Supabase en la nube** (proyecto `tioqsjswvmtpwnmlhwwm`), no en local. El frontend está en Vercel (`https://29-crm-atomic.vercel.app`). Los comandos y notas de "Supabase local" de este archivo se dejan como referencia, pero **no aplican por ahora**. Para cambios de base de datos usa `npx supabase db push` contra el proyecto remoto enlazado.
+
 ## Development Commands
 
 ### Setup

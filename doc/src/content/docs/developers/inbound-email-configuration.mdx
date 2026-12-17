@@ -7,6 +7,10 @@ Atomic CRM can receive inbound emails and automatically create or update contact
 
 Atomic CRM uses [Postmark](https://postmarkapp.com/) to receive and process inbound emails.
 
+:::note[Estado actual de este proyecto]
+La base de datos y las funciones están en **Supabase en la nube**. La sección “Testing locally” (Supabase local + ngrok) se deja como referencia, pero **no aplica por ahora**.
+:::
+
 ## Postmark Setup
 
 You can use an existing Postmark account or [create a new one](https://account.postmarkapp.com/sign_up). The free tier allows you to send or receive up to 100 emails per month.
@@ -67,7 +71,9 @@ You need to provide `VITE_INBOUND_EMAIL` at two places: as a Supabase Secret ([S
 This is necessary because it is used both client-side, to display the Inbound Email in the Atomic CRM app, and server-side (by the Edge Function) to detect when an email is forwarded to Atomic CRM.
 :::
 
-## Testing locally
+## Testing locally (no aplica por ahora — referencia)
+
+> **No aplica por ahora en este proyecto.** Usamos Supabase en la nube. Para probar, configura el webhook de Postmark directamente contra tu función remota (`https://<project_id>.supabase.co/functions/v1/postmark`).
 
 To test inbound email features locally, you will need to do the following:
 

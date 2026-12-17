@@ -20,7 +20,13 @@ Atomic CRM is free and open-source. You can test it online at <https://marmelab.
 - 🛠️ **Customize Everything**: Add custom fields, change the theme, and replace any component to fit your needs.
 - 📦 **Stay Up To Date**: Pull the latest component updates into your CRM via the Atomic CRM shadcn registry.
 
-## Installation
+## Estado de este proyecto (actual)
+
+- **Base de datos:** Supabase **en la nube** (proyecto enlazado, no local).
+- **Frontend:** desplegado en Vercel (`https://29-crm-atomic.vercel.app`).
+- **Supabase local / Docker:** **no aplica por ahora** en este proyecto. Las instrucciones locales de abajo se dejan como referencia.
+
+## Installation (local — no aplica por ahora)
 
 To run this project locally, you will need the following tools installed on your computer:
 
