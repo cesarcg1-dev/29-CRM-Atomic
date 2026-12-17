@@ -1,16 +1,83 @@
 import { useEffect, useRef, useState } from "react";
-import { Form, required, useLogin, useNotify, useTranslate } from "ra-core";
+import {
+  Form,
+  required,
+  useLogin,
+  useNotify,
+  useTranslate,
+  useInput,
+  useResourceContext,
+  FieldTitle,
+} from "ra-core";
 import type { SubmitHandler, FieldValues } from "react-hook-form";
 import { Link, useLocation, useNavigate } from "react-router";
+import { Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { TextInput } from "@/components/admin/text-input";
 import { Notification } from "@/components/admin/notification";
+import {
+  FormControl,
+  FormError,
+  FormField,
+  FormLabel,
+} from "@/components/admin/form";
 import { useConfigurationContext } from "@/components/atomic-crm/root/ConfigurationContext.tsx";
 import { SSOAuthButton } from "./SSOAuthButton";
 import {
   disableEmailPasswordAuthentication,
   googleWorkplaceDomain,
 } from "./authConfig";
+
+const PasswordInput = (props: {
+  source: string;
+  label?: string | false;
+  validate?: any;
+}) => {
+  const resource = useResourceContext(props as any);
+  const { id, field, isRequired } = useInput(props as any);
+  const [showPassword, setShowPassword] = useState(false);
+
+  return (
+    <FormField id={id} name={field.name}>
+      {props.label !== false && (
+        <FormLabel>
+          <FieldTitle
+            label={props.label}
+            source={props.source}
+            resource={resource}
+            isRequired={isRequired}
+          />
+        </FormLabel>
+      )}
+      <FormControl>
+        <div className="relative">
+          <Input
+            {...field}
+            id={id}
+            type={showPassword ? "text" : "password"}
+            className="pr-10"
+          />
+          <button
+            type="button"
+            onClick={() => setShowPassword((value) => !value)}
+            className="absolute inset-y-0 right-0 flex items-center px-3 text-muted-foreground hover:text-foreground"
+            aria-label={
+              showPassword ? "Ocultar contraseña" : "Mostrar contraseña"
+            }
+          >
+            {showPassword ? (
+              <EyeOff className="h-4 w-4" />
+            ) : (
+              <Eye className="h-4 w-4" />
+            )}
+          </button>
+        </div>
+      </FormControl>
+      <FormError />
+    </FormField>
+  );
+};
 
 /**
  * Login page displayed when authentication is enabled and the user is not authenticated.
@@ -113,10 +180,9 @@ export const LoginPage = (props: { redirectTo?: string }) => {
                   type="email"
                   validate={required()}
                 />
-                <TextInput
+                <PasswordInput
                   label="ra.auth.password"
                   source="password"
-                  type="password"
                   validate={required()}
                 />
                 <div className="flex flex-col gap-4">
